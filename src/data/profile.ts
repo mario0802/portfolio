@@ -20,4 +20,4 @@ export const SOCIAL_LINKS: SocialLink[] = [
     { label: "GitHub", href: PROFILE.githubUrl, icon: Github },
 ];
 
-export const CORE_SKILLS = ["React", "Nest.js", ".NET", "SQL Server", "Python"];
+export const CORE_SKILLS = ["React", "Nest.js", ".NET", "Python", "SQL Server", "Generative AI", "MCP", "Computer vision"];

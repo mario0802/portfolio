@@ -14,13 +14,14 @@ export const About = () => (
                         and Communication Technologies Engineer with over 4 years of professional experience.
                     </p>
                     <p>
-                        I'm passionate about creating effective, scalable solutions through technology and continuously
-                        improving my skills. I enjoy tackling complex problems, learning new tools every day, and
-                        turning ideas into reliable digital products.
+                        I work across the full stack, building APIs, databases and interfaces, and I focus on bringing
+                        artificial intelligence into real products: computer vision systems that turn camera feeds into
+                        data, chatbots and assistants powered by generative AI, and MCP servers that let language
+                        models use tools and business data safely.
                     </p>
                     <p>
-                        I'm always looking for opportunities to add value, collaborate with teams, and build technology
-                        that makes a real impact.
+                        I enjoy tackling complex problems, learning new tools every day, and turning ideas into
+                        reliable software that makes a real impact for the teams who use it.
                     </p>
                 </div>
             </div>
