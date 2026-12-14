@@ -54,7 +54,7 @@ export const Header = () => {
                         <AvatarFallback>MU</AvatarFallback>
                     </Avatar>
                     <span className="leading-tight">
-                        <span className="block font-bold text-red-500 [font-stretch:110%]">{PROFILE.name}</span>
+                        <span className="block font-bold text-red-500">{PROFILE.name}</span>
                         <span className="block text-xs text-zinc-400">{PROFILE.role}</span>
                     </span>
                 </Link>

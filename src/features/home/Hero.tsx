@@ -11,7 +11,7 @@ export const Hero = () => (
                     <p className="text-lg text-zinc-400">Hi, I'm {PROFILE.name}</p>
                     <h1
                         id="home-title"
-                        className="text-5xl leading-[0.95] font-black tracking-tight [font-stretch:125%] sm:text-6xl xl:text-7xl"
+                        className="text-5xl leading-[1.05] font-extrabold tracking-tighter sm:text-6xl xl:text-7xl"
                     >
                         Full stack developer
                         <span

@@ -9,7 +9,7 @@ interface SectionHeadingProps {
 export const SectionHeading = ({ id, children }: SectionHeadingProps) => (
     <h2
         id={id}
-        className="flex items-center gap-4 text-4xl font-extrabold tracking-tight [font-stretch:115%] md:text-5xl"
+        className="flex items-center gap-4 text-4xl font-extrabold tracking-tight md:text-5xl"
     >
         <span aria-hidden className="size-3 shrink-0 bg-red-500 md:size-4" />
         {children}

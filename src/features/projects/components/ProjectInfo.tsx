@@ -6,7 +6,7 @@ export const ProjectInfo = ({ project }: { project: Project }) => (
     <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
             <StatusBadge status={project.status} />
-            <h1 className="text-4xl leading-tight font-extrabold tracking-tight [font-stretch:115%] md:text-5xl">
+            <h1 className="text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
                 {project.name}
             </h1>
             <p className="max-w-[62ch] text-lg leading-relaxed text-zinc-300">{project.description}</p>

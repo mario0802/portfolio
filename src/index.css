@@ -3,7 +3,7 @@
 
 /* Typography */
 @theme {
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   --font-pixel: "Press Start 2P", ui-monospace, monospace;
 
