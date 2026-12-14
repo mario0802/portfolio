@@ -1,34 +1,32 @@
 import type { LucideIcon } from "lucide-react";
 
-export interface TagProps {
-    icon: LucideIcon;
-    text: string;
-    sectionId: string;
+export type SectionId = "home" | "about" | "projects" | "contact";
+
+export interface NavLink {
+    label: string;
+    section: SectionId;
 }
 
-export interface SocialIconProps {
+export interface SocialLink {
+    label: string;
+    href: string;
     icon: LucideIcon;
-    url: string;
-}
-
-export interface ProjectProps {
-    id: number
-    title: string
-    description: string
-    image: string
 }
 
 export interface Tool {
     name: string;
     logo: string;
-};
+}
 
-export interface ProjectDetails {
-    id:number;
-    name:string;
+export type ProjectStatus = "completed" | "in-development";
+
+export interface Project {
+    id: number;
+    name: string;
     description: string;
-    githubUrl:string;
-    technologies: Tool[]
-    images: string[]
-    mainImage: string
+    status: ProjectStatus;
+    githubUrl: string;
+    technologies: Tool[];
+    images: string[];
+    coverImage: string;
 }

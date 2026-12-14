@@ -1,36 +1,30 @@
-import { useParams } from "react-router-dom"
-import { BackButton, ProjectCarousel, ProjectInfo } from "./components"
-import { ToolsCarousel } from "../about/components";
-import { Footer, NotFound } from "@/components";
-import type { ProjectDetails } from "@/types";
-import { projects } from "@/data/projects";
+import { ArrowLeft } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { NotFound } from "@/components";
+import { findProject } from "@/data/projects";
+import { PROFILE } from "@/data/profile";
+import { ProjectGallery, ProjectInfo } from "./components";
 
 export const ProjectDetail = () => {
-    const { projectId } = useParams<{ projectId: string }>()
-    const project: ProjectDetails | undefined = projects.find(
-        (p) => p.id === Number(projectId)
-    )
-    if (!project) {
-        return (
-            <NotFound/>
-        )
-    }
+    const { projectId } = useParams<{ projectId: string }>();
+    const project = findProject(projectId);
+
+    if (!project) return <NotFound />;
 
     return (
-        <section className="min-h-screen flex flex-col justify-center items-center">
-            <div className="w-full md:w-[95%] lg:w-[70%] px-4 mt-10">
-                <BackButton />
-                <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <ProjectInfo project={project} />
-                    <ProjectCarousel images={project.images} />
-                </div>
-                <div className="mt-15 text-center">
-                    <ToolsCarousel tools={project.technologies} />
-                </div>
+        <article className="page-container flex flex-col gap-10 py-12 md:py-16">
+            <title>{`${project.name} | ${PROFILE.name}`}</title>
+            <Link
+                to={{ pathname: "/", hash: "projects" }}
+                className="group inline-flex w-fit items-center gap-2 text-zinc-300 transition-colors hover:text-red-500"
+            >
+                <ArrowLeft size={20} aria-hidden className="transition-transform group-hover:-translate-x-1" />
+                All projects
+            </Link>
+            <div className="grid items-start gap-12 lg:grid-cols-2">
+                <ProjectInfo project={project} />
+                <ProjectGallery images={project.images} projectName={project.name} />
             </div>
-            <div className="mt-auto w-full">
-                <Footer />
-            </div>
-        </section>
-    )
-}
+        </article>
+    );
+};
