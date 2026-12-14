@@ -24,6 +24,8 @@ export interface Project {
     id: number;
     name: string;
     description: string;
+    /** Short bullet points shown on the detail page. Optional. */
+    features?: string[];
     status: ProjectStatus;
     githubUrl: string;
     technologies: Tool[];

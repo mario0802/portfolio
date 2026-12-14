@@ -28,6 +28,11 @@ export const projects: Project[] = [
         name: "Rock, paper, scissors game",
         description:
             "Rock-paper-scissors game with computer vision, backend developed in Nest.js and frontend in React. It features login and authentication, guest play, and a results dashboard. All games are stored for statistics. Video processing from the webcam is handled through a Python API.",
+        features: [
+            "Recognises rock, paper or scissors from the webcam in real time through a Python vision API",
+            "Login and authentication, plus guest play",
+            "Results dashboard with statistics from every stored game",
+        ],
         status: "completed",
         githubUrl: RPS_REPO,
         technologies: [TOOLS.nest, TOOLS.react, TOOLS.postgres, TOOLS.python],
@@ -39,6 +44,12 @@ export const projects: Project[] = [
         name: "Personnel monitoring",
         description:
             "An automated system that uses computer vision to detect and count people in cleaning rooms. It includes advanced visualizations such as heat maps and a staff performance evaluation module, considering attendance, productivity, operational efficiency, and employee retention, centralizing the information on an analytics platform.",
+        features: [
+            "Detects and counts people in cleaning rooms with computer vision",
+            "Heat map visualizations",
+            "Staff performance evaluation: attendance, productivity, operational efficiency and retention",
+            "All information centralized on an analytics platform",
+        ],
         status: "completed",
         githubUrl: PROFILE.githubUrl,
         technologies: [TOOLS.postgres, TOOLS.python, TOOLS.dotnet, TOOLS.sqlServer],
@@ -50,6 +61,11 @@ export const projects: Project[] = [
         name: "Object counting on the production line",
         description:
             "A computer vision application designed to detect and track objects on a production line, counting each unit that crosses a virtual counting line. The system ensures reliable, real-time production tracking.",
+        features: [
+            "Detects and tracks objects on the production line",
+            "Counts each unit that crosses a virtual counting line",
+            "Reliable, real-time production tracking",
+        ],
         status: "completed",
         githubUrl: PROFILE.githubUrl,
         technologies: [TOOLS.postgres, TOOLS.python, TOOLS.dotnet, TOOLS.sqlServer],
@@ -61,6 +77,10 @@ export const projects: Project[] = [
         name: "Contextual chatbots and general virtual assistant",
         description:
             "A suite of chatbots designed to assist users in accessing information displayed on screen, providing contextual answers based on the displayed data. It also includes a general virtual assistant capable of answering broader questions, facilitating interaction with the system and enhancing the user experience.",
+        features: [
+            "Chatbots that answer questions about the data shown on screen",
+            "General virtual assistant for broader questions about the system",
+        ],
         status: "completed",
         githubUrl: PROFILE.githubUrl,
         technologies: [TOOLS.python, TOOLS.postgres, TOOLS.dotnet, TOOLS.sqlServer],
@@ -72,6 +92,10 @@ export const projects: Project[] = [
         name: "Smart parking",
         description:
             "Uses computer vision to detect and display parking space occupancy in real time, so available spaces can be managed more efficiently and automatically.",
+        features: [
+            "Detects parking space occupancy with computer vision",
+            "Displays free and occupied spaces in real time",
+        ],
         status: "in-development",
         githubUrl: RPS_REPO,
         technologies: [TOOLS.nest, TOOLS.react, TOOLS.postgres, TOOLS.python],
@@ -83,6 +107,10 @@ export const projects: Project[] = [
         name: "Control of prohibited zones",
         description:
             "Detects and verifies that people are not entering or passing through restricted areas. It uses computer vision for real-time monitoring, helping to enhance security and compliance with operational procedures.",
+        features: [
+            "Detects people entering or passing through restricted areas",
+            "Real-time monitoring to support security and procedure compliance",
+        ],
         status: "in-development",
         githubUrl: RPS_REPO,
         technologies: [TOOLS.nest, TOOLS.react, TOOLS.postgres, TOOLS.python],
@@ -93,3 +121,13 @@ export const projects: Project[] = [
 
 export const findProject = (id: string | undefined): Project | undefined =>
     projects.find((project) => String(project.id) === id);
+
+/** Previous and next project, wrapping around the list. */
+export const getAdjacentProjects = (project: Project): { previous: Project; next: Project } => {
+    const index = projects.findIndex((p) => p.id === project.id);
+    const total = projects.length;
+    return {
+        previous: projects[(index - 1 + total) % total],
+        next: projects[(index + 1) % total],
+    };
+};
