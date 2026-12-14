@@ -12,7 +12,7 @@ export const Projects = () => (
                     into useful data, and generative AI assistants that answer questions about it.
                 </p>
             </div>
-            <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-8 md:grid-cols-2">
                 {projects.map((project) => (
                     <li key={project.id}>
                         <ProjectCard project={project} />
