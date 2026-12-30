@@ -26,9 +26,14 @@ export interface Project {
     description: string;
     /** Short bullet points shown on the detail page. Optional. */
     features?: string[];
+    /** Real-world problem the project can help solve. */
+    problem: string;
+    /** What the project teaches or demonstrates: a paragraph, or a list of points. */
+    learnings: string | string[];
     status: ProjectStatus;
     githubUrl: string;
-    technologies: Tool[];
+    /** Short subject tags shown on the project card. */
+    topics: string[];
     images: string[];
     coverImage: string;
 }

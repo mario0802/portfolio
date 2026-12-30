@@ -14,14 +14,18 @@ export const About = () => (
                         and Communication Technologies Engineer with over 4 years of professional experience.
                     </p>
                     <p>
-                        I work across the full stack, building APIs, databases and interfaces, and I focus on bringing
-                        artificial intelligence into real products: computer vision systems that turn camera feeds into
-                        data, chatbots and assistants powered by generative AI, and MCP servers that let language
-                        models use tools and business data safely.
+                        I work across the full stack, from the database to the interface, and I like problems where the
+                        hard part is behind the screen: thousands of buyers after the same seats, orders that must stay
+                        consistent when a payment fails, or stock that several people move at once.
                     </p>
                     <p>
-                        I enjoy tackling complex problems, learning new tools every day, and turning ideas into
-                        reliable software that makes a real impact for the teams who use it.
+                        I also bring artificial intelligence into real products: computer vision that turns camera feeds
+                        into data, models that read a receipt and record the expense, and agents that use tools through
+                        MCP to work with real information.
+                    </p>
+                    <p>
+                        I care about making complex systems easy to use, whether that means a live order tracker, a clear
+                        dashboard or a warehouse you can explore in 3D.
                     </p>
                 </div>
             </div>

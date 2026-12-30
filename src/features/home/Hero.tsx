@@ -23,8 +23,8 @@ export const Hero = () => (
                 </div>
 
                 <p className="max-w-[52ch] text-lg leading-relaxed text-zinc-300">
-                    I build web applications and AI-powered systems: computer vision, generative AI features and
-                    MCP integrations that connect language models to real data, from the database to the interface.
+                    I build full-stack platforms and AI-powered systems: event-driven services, computer vision and
+                    agents that connect language models to real data, from the database to the interface.
                 </p>
 
                 <ul aria-label="Main technologies" className="flex flex-wrap gap-2">

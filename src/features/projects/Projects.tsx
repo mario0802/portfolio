@@ -8,8 +8,8 @@ export const Projects = () => (
             <div className="flex flex-col gap-4">
                 <SectionHeading id="projects-title">Projects</SectionHeading>
                 <p className="max-w-[60ch] text-lg text-zinc-300">
-                    Most of my work combines AI with web platforms: computer vision that turns what the camera sees
-                    into useful data, and generative AI assistants that answer questions about it.
+                    From computer vision and AI agents to event-driven platforms and 3D interfaces. Each project starts
+                    with a practical problem: open one to see what it solves and what it teaches.
                 </p>
             </div>
             <ul className="grid gap-8 md:grid-cols-2">

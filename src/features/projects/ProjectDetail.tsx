@@ -3,7 +3,18 @@ import { Link, useParams } from "react-router-dom";
 import { NotFound } from "@/components";
 import { findProject } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
-import { ProjectFacts, ProjectGallery, ProjectPager, StatusBadge } from "./components";
+import { ProjectGallery, ProjectPager, StatusBadge } from "./components";
+
+const BulletList = ({ items }: { items: string[] }) => (
+    <ul className="flex max-w-[65ch] flex-col gap-3">
+        {items.map((item) => (
+            <li key={item} className="flex gap-4 text-zinc-300">
+                <span aria-hidden className="mt-[0.6em] h-px w-4 shrink-0 bg-red-500" />
+                <span className="leading-relaxed">{item}</span>
+            </li>
+        ))}
+    </ul>
+);
 
 export const ProjectDetail = () => {
     const { projectId } = useParams<{ projectId: string }>();
@@ -44,7 +55,7 @@ export const ProjectDetail = () => {
 
             <ProjectGallery key={project.id} images={project.images} projectName={project.name} />
 
-            <div className="grid items-start gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className="flex flex-col gap-10">
                     <section aria-labelledby="overview-title" className="flex flex-col gap-4">
                         <h2 id="overview-title" className="flex items-center gap-3 text-2xl font-bold">
@@ -60,19 +71,32 @@ export const ProjectDetail = () => {
                                 <span aria-hidden className="size-2.5 bg-red-500" />
                                 Key features
                             </h2>
-                            <ul className="flex max-w-[65ch] flex-col gap-3">
-                                {project.features.map((feature) => (
-                                    <li key={feature} className="flex gap-4 text-zinc-300">
-                                        <span aria-hidden className="mt-[0.6em] h-px w-4 shrink-0 bg-red-500" />
-                                        <span className="leading-relaxed">{feature}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            <BulletList items={project.features} />
                         </section>
                     )}
                 </div>
 
-                <ProjectFacts project={project} />
+                <div className="flex flex-col gap-10">
+                    <section aria-labelledby="problem-title" className="flex flex-col gap-4">
+                        <h2 id="problem-title" className="flex items-center gap-3 text-2xl font-bold">
+                            <span aria-hidden className="size-2.5 bg-red-500" />
+                            Problem it solves
+                        </h2>
+                        <p className="max-w-[65ch] text-lg leading-relaxed text-zinc-300">{project.problem}</p>
+                    </section>
+
+                    <section aria-labelledby="learnings-title" className="flex flex-col gap-4">
+                        <h2 id="learnings-title" className="flex items-center gap-3 text-2xl font-bold">
+                            <span aria-hidden className="size-2.5 bg-red-500" />
+                            What it teaches
+                        </h2>
+                        {Array.isArray(project.learnings) ? (
+                            <BulletList items={project.learnings} />
+                        ) : (
+                            <p className="max-w-[65ch] text-lg leading-relaxed text-zinc-300">{project.learnings}</p>
+                        )}
+                    </section>
+                </div>
             </div>
 
             <ProjectPager project={project} />

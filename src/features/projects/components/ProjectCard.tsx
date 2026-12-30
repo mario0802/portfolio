@@ -30,9 +30,11 @@ export const ProjectCard = ({ project }: { project: Project }) => (
                 </div>
                 <StatusBadge status={project.status} />
                 <p className="line-clamp-3 text-sm leading-relaxed text-zinc-400 md:text-base">{project.description}</p>
-                <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-2 font-mono text-xs text-zinc-500">
-                    {project.technologies.map((tech) => (
-                        <li key={tech.name}>{tech.name}</li>
+                <ul aria-label="Topics" className="mt-auto flex flex-wrap gap-2 pt-2 text-xs text-zinc-300">
+                    {project.topics.map((topic) => (
+                        <li key={topic} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1">
+                            {topic}
+                        </li>
                     ))}
                 </ul>
             </div>
