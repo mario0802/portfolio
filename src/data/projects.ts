@@ -1,53 +1,67 @@
 import type { Project } from "@/types";
 import { PROFILE } from "./profile";
 
-import BOT1 from "@/assets/image/bot/001.jpeg";
-import CONTADOR1 from "@/assets/image/contador/001.jpeg";
-import CONTADOR2 from "@/assets/image/contador/002.jpeg";
-import CONTADOR3 from "@/assets/image/contador/003.jpeg";
-import GASTOS1 from "@/assets/image/gastos/001.png";
-import GASTOS2 from "@/assets/image/gastos/002.png";
-import GASTOS3 from "@/assets/image/gastos/003.png";
-import KAFKA1 from "@/assets/image/kafkaShop/001.png";
-import KAFKA2 from "@/assets/image/kafkaShop/002.png";
-import KAFKA3 from "@/assets/image/kafkaShop/003.png";
-import KAFKA4 from "@/assets/image/kafkaShop/004.png";
-import KAFKA5 from "@/assets/image/kafkaShop/005.png";
-import KAFKA6 from "@/assets/image/kafkaShop/006.png";
-import PERSONAL1 from "@/assets/image/personal/001.jpeg";
-import PERSONAL2 from "@/assets/image/personal/002.jpeg";
-import PERSONAL3 from "@/assets/image/personal/003.jpeg";
-import PERSONAL4 from "@/assets/image/personal/004.jpeg";
-import POKE1 from "@/assets/image/PokeMCP/001.png";
-import POKE2 from "@/assets/image/PokeMCP/002.png";
-import POKE3 from "@/assets/image/PokeMCP/003.png";
-import POKE4 from "@/assets/image/PokeMCP/004.png";
-import POKE5 from "@/assets/image/PokeMCP/005.png";
-import POKE6 from "@/assets/image/PokeMCP/006.png";
-import RPS1 from "@/assets/image/rpsGame/001.png";
-import RPS2 from "@/assets/image/rpsGame/002.png";
-import RPS3 from "@/assets/image/rpsGame/003.png";
-import RPS4 from "@/assets/image/rpsGame/004.png";
-import RPS5 from "@/assets/image/rpsGame/005.png";
-import RPS6 from "@/assets/image/rpsGame/006.png";
-import RPS7 from "@/assets/image/rpsGame/007.png";
-import TICKETS1 from "@/assets/image/ticketsConcert/001.png";
-import TICKETS2 from "@/assets/image/ticketsConcert/002.png";
-import TICKETS3 from "@/assets/image/ticketsConcert/003.png";
-import TICKETS4 from "@/assets/image/ticketsConcert/004.png";
-import TICKETS5 from "@/assets/image/ticketsConcert/005.png";
-import TICKETS6 from "@/assets/image/ticketsConcert/006.png";
-import TICKETS7 from "@/assets/image/ticketsConcert/007.png";
-import TICKETS8 from "@/assets/image/ticketsConcert/008.png";
-import TICKETS9 from "@/assets/image/ticketsConcert/009.png";
-import WAREHOUSE1 from "@/assets/image/warehouse/001.png";
-import WAREHOUSE2 from "@/assets/image/warehouse/002.png";
-import WAREHOUSE3 from "@/assets/image/warehouse/003.png";
-import WAREHOUSE4 from "@/assets/image/warehouse/004.png";
-import WAREHOUSE5 from "@/assets/image/warehouse/005.png";
-import WAREHOUSE6 from "@/assets/image/warehouse/006.png";
-
 const RPS_REPO = "https://github.com/mario0802/rpsReactFrontend";
+
+/** Base URL of the S3 bucket that hosts the portfolio images. */
+const S3_BASE_URL = "https://mario-bucket-73323.s3.us-east-2.amazonaws.com/portafolio";
+
+/** Builds the S3 URL of an image stored at `portafolio/<folder>/<file>`. */
+const s3Image = (folder: string, file: string): string => `${S3_BASE_URL}/${folder}/${file}`;
+
+const POKE1 = s3Image("PokeMCP", "001.png");
+const POKE2 = s3Image("PokeMCP", "002.png");
+const POKE3 = s3Image("PokeMCP", "003.png");
+const POKE4 = s3Image("PokeMCP", "004.png");
+const POKE5 = s3Image("PokeMCP", "005.png");
+const POKE6 = s3Image("PokeMCP", "006.png");
+
+const TICKETS1 = s3Image("ticketsConcert", "001.png");
+const TICKETS2 = s3Image("ticketsConcert", "002.png");
+const TICKETS3 = s3Image("ticketsConcert", "003.png");
+const TICKETS4 = s3Image("ticketsConcert", "004.png");
+const TICKETS5 = s3Image("ticketsConcert", "005.png");
+const TICKETS6 = s3Image("ticketsConcert", "006.png");
+const TICKETS7 = s3Image("ticketsConcert", "007.png");
+const TICKETS8 = s3Image("ticketsConcert", "008.png");
+const TICKETS9 = s3Image("ticketsConcert", "009.png");
+
+const WAREHOUSE1 = s3Image("warehouse", "001.png");
+const WAREHOUSE2 = s3Image("warehouse", "002.png");
+const WAREHOUSE3 = s3Image("warehouse", "003.png");
+const WAREHOUSE4 = s3Image("warehouse", "004.png");
+const WAREHOUSE5 = s3Image("warehouse", "005.png");
+const WAREHOUSE6 = s3Image("warehouse", "006.png");
+
+const GASTOS1 = s3Image("gastos", "001.png");
+const GASTOS2 = s3Image("gastos", "002.png");
+const GASTOS3 = s3Image("gastos", "003.png");
+
+const RPS1 = s3Image("rpsGame", "001.png");
+const RPS2 = s3Image("rpsGame", "002.png");
+const RPS3 = s3Image("rpsGame", "003.png");
+const RPS4 = s3Image("rpsGame", "004.png");
+const RPS5 = s3Image("rpsGame", "005.png");
+const RPS6 = s3Image("rpsGame", "006.png");
+const RPS7 = s3Image("rpsGame", "007.png");
+
+const PERSONAL1 = s3Image("personal", "001.jpeg");
+const PERSONAL2 = s3Image("personal", "002.jpeg");
+const PERSONAL3 = s3Image("personal", "003.jpeg");
+const PERSONAL4 = s3Image("personal", "004.jpeg");
+
+const CONTADOR1 = s3Image("contador", "001.jpeg");
+const CONTADOR2 = s3Image("contador", "002.jpeg");
+const CONTADOR3 = s3Image("contador", "003.jpeg");
+
+const BOT1 = s3Image("bot", "001.jpeg");
+
+const KAFKA1 = s3Image("kafkaShop", "001.png");
+const KAFKA2 = s3Image("kafkaShop", "002.png");
+const KAFKA3 = s3Image("kafkaShop", "003.png");
+const KAFKA4 = s3Image("kafkaShop", "004.png");
+const KAFKA5 = s3Image("kafkaShop", "005.png");
+const KAFKA6 = s3Image("kafkaShop", "006.png");
 
 export const projects: Project[] = [
     {
