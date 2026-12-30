@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
+import { usePrefersReducedMotion } from "@/hooks";
 
-type Particle = {
+interface Particle {
     x: number;
     y: number;
     radius: number;
@@ -8,95 +9,82 @@ type Particle = {
     speedY: number;
     opacity: number;
     color: string;
+}
+
+const PARTICLE_COUNT = 40;
+const RED = "239,68,68";
+const WHITE = "255,255,255";
+
+const createParticle = (width: number, height: number): Particle => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 120 + 40,
+    speedX: (Math.random() - 0.5) * 0.6,
+    speedY: (Math.random() - 0.5) * 0.6,
+    opacity: Math.random() * 0.15 + 0.05,
+    color: Math.random() > 0.7 ? RED : WHITE,
+});
+
+const drawParticle = (ctx: CanvasRenderingContext2D, p: Particle) => {
+    const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+    gradient.addColorStop(0, `rgba(${p.color}, ${p.opacity})`);
+    gradient.addColorStop(1, `rgba(${p.color}, 0)`);
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fill();
 };
 
+/** Soft drifting light blobs behind the whole site. Static when motion is reduced. */
 export const AnimatedBackground = () => {
-    const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const reducedMotion = usePrefersReducedMotion();
 
     useEffect(() => {
-        const canvas = canvasRef.current!;
-        const ctx = canvas.getContext("2d")!;
-        let animationId: number;
+        const canvas = canvasRef.current;
+        const ctx = canvas?.getContext("2d");
+        if (!canvas || !ctx) return;
 
+        let animationId = 0;
         const resize = () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
         };
-
         resize();
-        window.addEventListener("resize", resize);
 
-        const particles: Particle[] = [];
-        const PARTICLE_COUNT = 40;
+        const particles = Array.from({ length: PARTICLE_COUNT }, () => createParticle(canvas.width, canvas.height));
 
-        const createParticle = (): Particle => ({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            radius: Math.random() * 120 + 40,
-            speedX: (Math.random() - 0.5) * 0.6,
-            speedY: (Math.random() - 0.5) * 0.6,
-            opacity: Math.random() * 0.15 + 0.05,
-            color: Math.random() > 0.7 ? "255,0,0" : "255,255,255",
-        });
-
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
-            particles.push(createParticle());
-        }
+        const render = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p) => drawParticle(ctx, p));
+        };
 
         const animate = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             particles.forEach((p) => {
                 p.x += p.speedX;
                 p.y += p.speedY;
-
-                if (
-                    p.x < -p.radius ||
-                    p.x > canvas.width + p.radius ||
-                    p.y < -p.radius ||
-                    p.y > canvas.height + p.radius
-                ) {
-                    Object.assign(p, createParticle());
-                }
-
-                const gradient = ctx.createRadialGradient(
-                    p.x,
-                    p.y,
-                    0,
-                    p.x,
-                    p.y,
-                    p.radius
-                );
-
-                gradient.addColorStop(0, `rgba(${p.color}, ${p.opacity})`);
-                gradient.addColorStop(1, `rgba(${p.color}, 0)`);
-
-                ctx.fillStyle = gradient;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fill();
+                const outOfBounds =
+                    p.x < -p.radius || p.x > canvas.width + p.radius || p.y < -p.radius || p.y > canvas.height + p.radius;
+                if (outOfBounds) Object.assign(p, createParticle(canvas.width, canvas.height));
             });
-
+            render();
             animationId = requestAnimationFrame(animate);
         };
 
-        animate();
+        const onResize = () => {
+            resize();
+            if (reducedMotion) render();
+        };
+        window.addEventListener("resize", onResize);
+
+        if (reducedMotion) render();
+        else animate();
 
         return () => {
             cancelAnimationFrame(animationId);
-            window.removeEventListener("resize", resize);
+            window.removeEventListener("resize", onResize);
         };
-    }, []);
+    }, [reducedMotion]);
 
-    return (
-        <canvas
-            ref={canvasRef}
-            style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 0,
-                pointerEvents: "none",
-            }}
-        />
-    );
-}
+    return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-0" />;
+};

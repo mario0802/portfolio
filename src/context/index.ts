@@ -1,1 +1,2 @@
-export { useActiveSection, ActiveSectionProvider } from "./ActiveSection";
+export { ActiveSectionProvider } from "./ActiveSectionProvider";
+export { useActiveSection } from "./active-section-context";

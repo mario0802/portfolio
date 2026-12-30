@@ -1,4 +1,4 @@
-export { BackButton } from "./BackButton";
-export { ProjectInfo } from "./ProjectInfo";
-export { ProjectCarousel } from "./ProjectCarousel";
-export { TechTag } from "./TechTag";
+export { ProjectCard } from "./ProjectCard";
+export { ProjectGallery } from "./ProjectGallery";
+export { ProjectPager } from "./ProjectPager";
+export { StatusBadge } from "./StatusBadge";

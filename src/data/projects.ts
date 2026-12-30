@@ -1,14 +1,29 @@
-import type { ProjectDetails } from "@/types";
+import type { Project } from "@/types";
+import { PROFILE } from "./profile";
 
-//Logos
-import nestLog from "@/assets/image/logos/netLogo.png";
-import reactLogo from "@/assets/image/logos/reactLogo.png";
-import postgresLogo from "@/assets/image/logos/postgresLogo.png";
-import pythonLogo from "@/assets/image/logos/python.png";
-import netLogo from "@/assets/image/logos/netLogo.png"
-import sqlLogo from "@/assets/image/logos/sqlServerLogo.svg"
-
-//RPS
+import BOT1 from "@/assets/image/bot/001.jpeg";
+import CONTADOR1 from "@/assets/image/contador/001.jpeg";
+import CONTADOR2 from "@/assets/image/contador/002.jpeg";
+import CONTADOR3 from "@/assets/image/contador/003.jpeg";
+import GASTOS1 from "@/assets/image/gastos/001.png";
+import GASTOS2 from "@/assets/image/gastos/002.png";
+import GASTOS3 from "@/assets/image/gastos/003.png";
+import KAFKA1 from "@/assets/image/kafkaShop/001.png";
+import KAFKA2 from "@/assets/image/kafkaShop/002.png";
+import KAFKA3 from "@/assets/image/kafkaShop/003.png";
+import KAFKA4 from "@/assets/image/kafkaShop/004.png";
+import KAFKA5 from "@/assets/image/kafkaShop/005.png";
+import KAFKA6 from "@/assets/image/kafkaShop/006.png";
+import PERSONAL1 from "@/assets/image/personal/001.jpeg";
+import PERSONAL2 from "@/assets/image/personal/002.jpeg";
+import PERSONAL3 from "@/assets/image/personal/003.jpeg";
+import PERSONAL4 from "@/assets/image/personal/004.jpeg";
+import POKE1 from "@/assets/image/PokeMCP/001.png";
+import POKE2 from "@/assets/image/PokeMCP/002.png";
+import POKE3 from "@/assets/image/PokeMCP/003.png";
+import POKE4 from "@/assets/image/PokeMCP/004.png";
+import POKE5 from "@/assets/image/PokeMCP/005.png";
+import POKE6 from "@/assets/image/PokeMCP/006.png";
 import RPS1 from "@/assets/image/rpsGame/001.png";
 import RPS2 from "@/assets/image/rpsGame/002.png";
 import RPS3 from "@/assets/image/rpsGame/003.png";
@@ -16,110 +31,264 @@ import RPS4 from "@/assets/image/rpsGame/004.png";
 import RPS5 from "@/assets/image/rpsGame/005.png";
 import RPS6 from "@/assets/image/rpsGame/006.png";
 import RPS7 from "@/assets/image/rpsGame/007.png";
+import TICKETS1 from "@/assets/image/ticketsConcert/001.png";
+import TICKETS2 from "@/assets/image/ticketsConcert/002.png";
+import TICKETS3 from "@/assets/image/ticketsConcert/003.png";
+import TICKETS4 from "@/assets/image/ticketsConcert/004.png";
+import TICKETS5 from "@/assets/image/ticketsConcert/005.png";
+import TICKETS6 from "@/assets/image/ticketsConcert/006.png";
+import TICKETS7 from "@/assets/image/ticketsConcert/007.png";
+import TICKETS8 from "@/assets/image/ticketsConcert/008.png";
+import TICKETS9 from "@/assets/image/ticketsConcert/009.png";
+import WAREHOUSE1 from "@/assets/image/warehouse/001.png";
+import WAREHOUSE2 from "@/assets/image/warehouse/002.png";
+import WAREHOUSE3 from "@/assets/image/warehouse/003.png";
+import WAREHOUSE4 from "@/assets/image/warehouse/004.png";
+import WAREHOUSE5 from "@/assets/image/warehouse/005.png";
+import WAREHOUSE6 from "@/assets/image/warehouse/006.png";
 
-//Parking 
-import PK1 from "@/assets/image/parking/001.jpg";
+const RPS_REPO = "https://github.com/mario0802/rpsReactFrontend";
 
-//Zone
-import ZONE1 from "@/assets/image/zone/001.jpg";
-
-//PERSONAL
-import PERSONAL1 from "@/assets/image/personal/001.jpeg";
-import PERSONAL2 from "@/assets/image/personal/002.jpeg";
-import PERSONAL3 from "@/assets/image/personal/003.jpeg";
-import PERSONAL4 from "@/assets/image/personal/004.jpeg";
-
-//CONTADOR
-import CONTADOR1 from "@/assets/image/contador/001.jpeg";
-import CONTADOR2 from "@/assets/image/contador/002.jpeg";
-import CONTADOR3 from "@/assets/image/contador/003.jpeg";
-
-//BOT
-import BOT1 from "@/assets/image/bot/001.jpeg";
-
-export const projects: ProjectDetails[] = [
+export const projects: Project[] = [
     {
-        id: 1,
-        name: "Rock, paper, scissors game",
-        description: "Rock-paper-scissors game with computer vision, backend developed in Nest.js and frontend in React. It features login and authentication, guest play, and a results dashboard. All games are stored for statistics. Video processing from the webcam is handled through a Python API.",
-        githubUrl: "https://github.com/mario0802/rpsReactFrontend",
-        technologies: [
-            { name: "Nest", logo: nestLog },
-            { name: "React", logo: reactLogo },
-            { name: "Postgresql", logo: postgresLogo },
-            { name: "Python", logo: pythonLogo },
+        id: 9,
+        name: "PokeMCP",
+        description:
+            "A full-stack AI assistant for exploring Pokémon and managing a personal Pokédex and teams through natural conversation. A custom Model Context Protocol (MCP) server combines live Pokémon data with the user's own collection. An AI agent decides which tools to call, and the interface streams its replies while showing the results as visual components.",
+        features: [
+            "Custom MCP server: typed tools for looking up Pokémon and managing a Pokédex and teams, available to local and remote clients",
+            "Conversational agent: understands requests like \"find the yellow electric mouse\", checks the personal Pokédex first, and falls back to a public Pokémon database",
+            "Chat-driven interface: tool results become Pokémon cards, team lists and team details alongside the conversation",
+            "Real-time streaming: replies and tool activity arrive live, so users can see what the agent is doing",
+            "Team management: create, edit and delete teams of up to six Pokémon from the chat",
+            "Confirmation before deleting: the agent is instructed to ask before deleting a team or removing a Pokémon from the Pokédex",
         ],
-        images: [RPS1, RPS2, RPS3, RPS4, RPS5, RPS6, RPS7],
-        mainImage: RPS3
-    },
-    {
-        id: 2,
-        name: "Personnel Monitoring ",
-        description: "An automated system that uses computer vision to detect and count people in cleaning rooms. It includes advanced visualizations such as heat maps and a staff performance evaluation module, considering attendance, productivity, operational efficiency, and employee retention, centralizing the information on an analytics platform.",
-        githubUrl: "https://github.com/mario0802",
-        technologies: [
-            { name: "Postgresql", logo: postgresLogo },
-            { name: "Python", logo: pythonLogo },
-            { name: ".Net", logo: netLogo },
-            { name: "Sql Server", logo: sqlLogo },
+        problem:
+            "Language models can't access private data on their own, and they may invent facts. Connecting them to real systems often means writing integrations tied to a single app. PokeMCP puts public and personal data behind one standard interface. The assistant is directed to use tools for Pokémon data instead of relying on memory, and it can act on the user's own collection. Because the server follows MCP, other compatible clients can use the same tools without rewriting the business logic.",
+        learnings: [
+            "MCP design: writing clear tool descriptions, typed parameters and structured results that a model can use reliably",
+            "Agent orchestration: building a loop where the agent reasons and calls tools, with conversation memory and step limits",
+            "Clean architecture: keeping tools thin and separating domain, application and infrastructure code",
+            "Event-driven UI: defining a streaming contract between the backend and the frontend",
+            "Testing AI applications: using scripted models and fake tools to test the agent without calling external services",
+            "Model integration: handling differences between model APIs, such as changes in response format",
         ],
-        images: [PERSONAL1,PERSONAL2,PERSONAL3,PERSONAL4],
-        mainImage: PERSONAL1
-    },
-    {
-        id: 3,
-        name: "Object Counting on the Production Line",
-        description: "A computer vision application designed to detect and track objects on a production line, counting each unit that crosses a virtual counting line. The system ensures reliable, real-time production tracking.",
-        githubUrl: "https://github.com/mario0802",
-        technologies: [
-            { name: "Postgresql", logo: postgresLogo },
-            { name: "Python", logo: pythonLogo },
-            { name: ".Net", logo: netLogo },
-            { name: "Sql Server", logo: sqlLogo },
-        ],
-        images: [CONTADOR1,CONTADOR2,CONTADOR3],
-        mainImage: CONTADOR1
-    },
-    {
-        id: 4,
-        name: "Contextual Chatbots and General Virtual Assistant",
-        description: "A suite of chatbots designed to assist users in accessing information displayed on screen, providing contextual answers based on the displayed data. It also includes a general virtual assistant capable of answering broader questions, facilitating interaction with the system and enhancing the user experience.",
-        githubUrl: "https://github.com/mario0802",
-        technologies: [
-            { name: "Python", logo: pythonLogo },
-            { name: "Postgresql", logo: postgresLogo },
-            { name: ".Net", logo: netLogo },
-            { name: "Sql Server", logo: sqlLogo },
-        ],
-        images: [BOT1],
-        mainImage: BOT1
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["AI agent", "MCP", "Conversational UI"],
+        images: [POKE1, POKE2, POKE3, POKE4, POKE5, POKE6],
+        coverImage: POKE1,
     },
     {
         id: 5,
-        name: "Smart Parking (under development)",
-        description: "System under development that uses artificial vision technologies to detect and display in real time the occupancy of parking spaces, allowing for more efficient and automated management of available spaces.",
-        githubUrl: "https://github.com/mario0802/rpsReactFrontend",
-        technologies: [
-            { name: "Nest", logo: nestLog },
-            { name: "React", logo: reactLogo },
-            { name: "Postgresql", logo: postgresLogo },
-            { name: "Python", logo: pythonLogo },
+        name: "tickets.net",
+        description:
+            "A full-stack concert ticketing platform designed for high-demand sales. Buyers join a virtual queue, pick their seats on a map, and pay while those seats are temporarily held for them. Behind the site, five independent services handle accounts and catalog, the queue, seat inventory, orders and payments.",
+        features: [
+            "Virtual waiting queue: limits how many buyers can shop at once and admits the rest in order of arrival",
+            "Interactive seat map: buyers choose seats by section, and each selection is held for a limited time",
+            "Atomic seat locking: two buyers can never hold the same seat at once",
+            "Event-driven order flow: payment and order events keep the services in sync",
+            "Idempotent payments: a retry doesn't create a duplicate charge (simulated payment gateway)",
+            "Two-token security: one token identifies the user, and a second, per-concert token grants access to seats, orders and payment",
+            "Tested frontend: 396 automated tests, plus light and dark themes",
         ],
-        images: [PK1],
-        mainImage: PK1
+        problem:
+            "When a popular concert goes on sale, thousands of people try to buy the same seats at the same moment. This can lead to overloaded systems, double-booked seats, duplicate charges and a frustrating experience. tickets.net addresses this by controlling how many buyers enter at once, holding seats while they check out, and making payment retries safe.",
+        learnings: [
+            "Handling concurrency: using atomic operations and expiring locks to avoid race conditions",
+            "Designing microservices: splitting a system by business domain, with a separate database for each service that stores relational data",
+            "Working with eventual consistency: coordinating services through events and safely processing the same message twice",
+            "Structuring backend code: separating reads from writes, validating every request and organizing code by feature",
+            "Building a resilient frontend: managing expiring sessions, countdowns, seat conflicts and API errors clearly",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Ticketing", "Virtual queue", "Microservices"],
+        images: [TICKETS1, TICKETS2, TICKETS3, TICKETS4, TICKETS5, TICKETS6, TICKETS7, TICKETS8, TICKETS9],
+        coverImage: TICKETS1,
+    },
+    {
+        id: 8,
+        name: "3D warehouse management system",
+        description:
+            "A warehouse inventory system with an interactive 3D view of the storage space. It tracks products, showcases and every stock movement, from goods arriving to goods leaving.",
+        features: [
+            "Interactive 3D warehouse: click a showcase, then a slot, to see the products and quantities stored there",
+            "Entries, transfers and exits, with a complete movement history that can be filtered by type",
+            "Virtual warehouse that receives all incoming goods before they are placed in a slot",
+            "Showcases with configurable rows and columns, where each slot can hold several products",
+            "Product catalog with search, status filter and activation or deactivation",
+            "Animated forklift that picks up a pallet in the 3D scene",
+        ],
+        problem:
+            "In many warehouses, stock lives in spreadsheets that say how much there is, but not where it is or how it got there. This project links every unit to a location that people can see in 3D, and records each movement permanently, so products are easier to find and differences easier to trace.",
+        learnings: [
+            "How to keep stock correct when several people move the same product at once, using database transactions and row locks",
+            "Why movements are never edited or deleted: a mistake is corrected with a reverse movement, so the history stays reliable",
+            "How to turn live API data into a 3D scene that people can explore in the browser",
+            "How to build a full-stack product step by step from written specifications, backed by automated tests",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["3D visualization", "Inventory", "Stock traceability"],
+        images: [WAREHOUSE4, WAREHOUSE6, WAREHOUSE5, WAREHOUSE1, WAREHOUSE2, WAREHOUSE3],
+        coverImage: WAREHOUSE4,
     },
     {
         id: 6,
-        name: "Control of Prohibited Zones (under development)",
-        description: "A system under development detects and verifies that individuals are not entering or passing through restricted areas. It uses computer vision for real-time monitoring, helping to enhance security and compliance with operational procedures.",
-        githubUrl: "https://github.com/mario0802/rpsReactFrontend",
-        technologies: [
-            { name: "Nest", logo: nestLog },
-            { name: "React", logo: reactLogo },
-            { name: "Postgresql", logo: postgresLogo },
-            { name: "Python", logo: pythonLogo },
+        name: "AI Expense Tracker",
+        description:
+            "A full-stack expense tracker that turns a photo of a receipt into a categorized expense record. The user uploads an image, a vision model extracts the business, tax ID, category and total, and the result appears on an analytics dashboard. Independent services communicate through events, so the slow AI step never blocks the upload.",
+        features: [
+            "AI receipt reading: extracts structured data from JPG, PNG or WEBP images, with no manual typing",
+            "Background processing: uploads are queued and analyzed asynchronously, and each capture has a status (received, queued, completed)",
+            "Automatic organization: businesses and categories are created the first time they appear and reused afterwards",
+            "Analytics dashboard: total spending, breakdown by category, trends by day, week, month or year, and top businesses",
+            "Chat notifications: a dedicated service reports whether a receipt was processed or failed",
+            "Single entry point: one gateway routes all frontend traffic to the services",
+            "Containerized backend: services, databases and messaging are defined together and run as one environment",
         ],
-        images: [ZONE1],
-        mainImage: ZONE1
+        problem:
+            "Tracking expenses by hand is tedious: people lose receipts, mistype amounts and give up on their spreadsheets. This project replaces manual entry with a single photo. It reads and categorizes the receipt, then shows how much was spent, on what and where.",
+        learnings: [
+            "Event-driven microservices: splitting a system by responsibility and connecting it through integration events",
+            "Clean Architecture, DDD and CQRS: separating domain, application and infrastructure, and handling commands and queries independently",
+            "Practical AI integration: turning an unstructured image into typed data and saving it in a relational database",
+            "Data ownership: giving the receiver and processor their own databases, which means accepting eventual consistency",
+            "Testing: covering domain rules and event handlers with automated tests",
+            "Integration lessons: API contracts, zero-based vs. one-based pagination, cross-origin requests and service startup order",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Generative AI", "Receipt scanning", "Expense analytics"],
+        images: [GASTOS3, GASTOS1, GASTOS2],
+        coverImage: GASTOS3,
     },
-]
+    {
+        id: 1,
+        name: "Rock, paper, scissors game",
+        description:
+            "Rock-paper-scissors game with computer vision, backend developed in Nest.js and frontend in React. It features login and authentication, guest play, and a results dashboard. All games are stored for statistics. Video processing from the webcam is handled through a Python API.",
+        features: [
+            "Recognises rock, paper or scissors from the webcam in real time through a Python vision API",
+            "Login and authentication, plus guest play",
+            "Results dashboard with statistics from every stored game",
+        ],
+        problem:
+            "Shows how people can control an application with hand gestures alone, using an ordinary webcam. The same idea can be applied to touch-free kiosks, accessible interfaces and interactive learning.",
+        learnings:
+            "How to connect a real-time vision model to a complete web product, from the webcam and the recognition API to user accounts, stored games and statistics.",
+        status: "completed",
+        githubUrl: RPS_REPO,
+        topics: ["Computer vision", "Gesture control", "Game"],
+        images: [RPS1, RPS2, RPS3, RPS4, RPS5, RPS6, RPS7],
+        coverImage: RPS3,
+    },
+    {
+        id: 2,
+        name: "Personnel monitoring",
+        description:
+            "An automated system that uses computer vision to detect and count people in cleaning rooms. It includes advanced visualizations such as heat maps and a staff performance evaluation module, considering attendance, productivity, operational efficiency, and employee retention, centralizing the information on an analytics platform.",
+        features: [
+            "Detects and counts people in cleaning rooms with computer vision",
+            "Heat map visualizations",
+            "Staff performance evaluation: attendance, productivity, operational efficiency and retention",
+            "All information centralized on an analytics platform",
+        ],
+        problem:
+            "Counting people and assessing performance by hand is slow and hard to keep consistent. This project gives supervisors objective data on how rooms are used, so they can plan shifts and spot inefficiencies.",
+        learnings:
+            "How to turn raw video into information people can act on, going from detecting a person to heat maps and performance indicators.",
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Computer vision", "Heat maps", "Performance analytics"],
+        images: [PERSONAL1, PERSONAL2, PERSONAL3, PERSONAL4],
+        coverImage: PERSONAL1,
+    },
+    {
+        id: 3,
+        name: "Object counting on the production line",
+        description:
+            "A computer vision application designed to detect and track objects on a production line, counting each unit that crosses a virtual counting line. The system ensures reliable, real-time production tracking.",
+        features: [
+            "Detects and tracks objects on the production line",
+            "Counts each unit that crosses a virtual counting line",
+            "Reliable, real-time production tracking",
+        ],
+        problem:
+            "Manual counting on a production line leads to errors and late reports. Automatic counting helps keep production figures up to date and makes discrepancies easier to catch early.",
+        learnings:
+            "How object tracking differs from simple detection: each unit has to be followed from frame to frame so that it is counted once, at the moment it crosses the line.",
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Computer vision", "Object tracking", "Production"],
+        images: [CONTADOR1, CONTADOR2, CONTADOR3],
+        coverImage: CONTADOR1,
+    },
+    {
+        id: 4,
+        name: "Contextual chatbots and general virtual assistant",
+        description:
+            "A suite of chatbots designed to assist users in accessing information displayed on screen, providing contextual answers based on the displayed data. It also includes a general virtual assistant capable of answering broader questions, facilitating interaction with the system and enhancing the user experience.",
+        features: [
+            "Chatbots that answer questions about the data shown on screen",
+            "General virtual assistant for broader questions about the system",
+        ],
+        problem:
+            "Screens full of data can be hard to interpret, and finding an answer often means asking someone else. The chatbots let users ask in their own words and get an answer about what they are looking at.",
+        learnings:
+            "How giving an assistant the right context makes its answers more useful, and when a focused chatbot works better than a general one.",
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Generative AI", "Chatbots", "Virtual assistant"],
+        images: [BOT1],
+        coverImage: BOT1,
+    },
+    {
+        id: 7,
+        name: "Kafka Shop: Event-Driven E-Commerce",
+        description:
+            "A full-stack e-commerce order system built with four microservices (orders, inventory, payments and notifications) that communicate with each other through events. Customers browse a catalog, fill a cart, pay with a simulated card and watch their order progress live in the storefront.",
+        features: [
+            "Choreographed saga: each order moves through stock reservation, payment and confirmation with no central orchestrator",
+            "Automatic compensation: if a payment fails, the reserved stock is released and the order is cancelled with a specific reason",
+            "Duplicate-safe processing: repeated events don't reserve stock or charge an order twice",
+            "Live order tracking: events are forwarded to the browser in real time, with history replay for clients that join late",
+            "Database per service: orders, inventory and payments each own their database and migrations",
+            "Shared event contracts: typed, validated events in a common envelope, keyed by order ID to preserve ordering within each topic",
+            "Simulated payments: test cards reproduce approved, declined, insufficient-funds and expired scenarios",
+            "Optional chat alerts when an order is confirmed or cancelled",
+            "Containerized backend: services and infrastructure start with a single command",
+        ],
+        problem:
+            "Placing an order involves saving it, reserving stock and charging the customer. When each step belongs to a different service with its own database, a single transaction can't cover them all, and a failure halfway through can leave stock locked or an order in limbo. Kafka Shop addresses this with a saga: each service completes its own local transaction and publishes an event, and failures trigger compensating actions that bring the system back to a consistent state. The customer sees the progress and the final result in real time.",
+        learnings: [
+            "Designing event-driven microservices with topics, message keys and consumer groups",
+            "Keeping data consistent across services with sagas and compensation instead of distributed transactions",
+            "Handling duplicate events safely",
+            "Defining and validating event contracts shared between services",
+            "Bridging backend events to a live user interface",
+            "Structuring a monorepo with shared libraries and versioned migrations",
+            "Working spec-first, with every feature defined and approved before coding",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["E-commerce", "Event-driven", "Live tracking"],
+        images: [KAFKA1, KAFKA2, KAFKA3, KAFKA4, KAFKA5, KAFKA6],
+        coverImage: KAFKA1,
+    },
+];
+
+export const findProject = (id: string | undefined): Project | undefined =>
+    projects.find((project) => String(project.id) === id);
+
+/** Previous and next project, wrapping around the list. */
+export const getAdjacentProjects = (project: Project): { previous: Project; next: Project } => {
+    const index = projects.findIndex((p) => p.id === project.id);
+    const total = projects.length;
+    return {
+        previous: projects[(index - 1 + total) % total],
+        next: projects[(index + 1) % total],
+    };
+};

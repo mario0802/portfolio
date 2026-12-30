@@ -1,6 +1,2 @@
-export { Home } from "./home/Home";
-export { Mario } from "./mario/Mario";
-export { About } from "./about/About";
-export { Projects } from "./projects/Projects";
-export { Contact } from "./contact/Contact";
+export { LandingPage } from "./landing/LandingPage";
 export { ProjectDetail } from "./projects/ProjectDetail";
