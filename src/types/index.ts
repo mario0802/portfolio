@@ -16,6 +16,8 @@ export interface SocialLink {
 export interface Tool {
     name: string;
     logo: string;
+    /** Extra classes for the logo, e.g. to lighten a dark one on the black background. */
+    logoClassName?: string;
 }
 
 export type ProjectStatus = "completed" | "in-development";

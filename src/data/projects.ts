@@ -62,6 +62,35 @@ const KAFKA3 = s3Image("kafkaShop", "003.png");
 const KAFKA4 = s3Image("kafkaShop", "004.png");
 const KAFKA5 = s3Image("kafkaShop", "005.png");
 const KAFKA6 = s3Image("kafkaShop", "006.png");
+const LOCATE1 = s3Image("locateme", "001.png");
+const LOCATE2 = s3Image("locateme", "002.png");
+const LOCATE3 = s3Image("locateme", "003.png");
+const LOCATE4 = s3Image("locateme", "004.png");
+const LOCATE5 = s3Image("locateme", "005.png");
+const LOCATE6 = s3Image("locateme", "006.png");
+const LOCATE7 = s3Image("locateme", "007.png");
+const LOCATE8 = s3Image("locateme", "008.png");
+
+const VOICE1 = s3Image("assistant", "001.png");
+const VOICE2 = s3Image("assistant", "002.png");
+const VOICE3 = s3Image("assistant", "003.png");
+const VOICE4 = s3Image("assistant", "004.png");
+const VOICE5 = s3Image("assistant", "005.png");
+
+const RESTAURANT1 = s3Image("restaurant", "001.png");
+const RESTAURANT2 = s3Image("restaurant", "002.png");
+const RESTAURANT3 = s3Image("restaurant", "003.png");
+const RESTAURANT4 = s3Image("restaurant", "004.png");
+const RESTAURANT5 = s3Image("restaurant", "005.png");
+const RESTAURANT6 = s3Image("restaurant", "006.png");
+const RESTAURANT7 = s3Image("restaurant", "007.png");
+const RESTAURANT8 = s3Image("restaurant", "008.png");
+const RESTAURANT9 = s3Image("restaurant", "009.png");
+const RESTAURANT10 = s3Image("restaurant", "010.png");
+const RESTAURANT11 = s3Image("restaurant", "011.png");
+const RESTAURANT12 = s3Image("restaurant", "012.png");
+const RESTAURANT13 = s3Image("restaurant", "013.png");
+const RESTAURANT14 = s3Image("restaurant", "014.png");
 
 export const projects: Project[] = [
     {
@@ -123,6 +152,35 @@ export const projects: Project[] = [
         coverImage: TICKETS1,
     },
     {
+        id: 11,
+        name: "VoiceTalk",
+        description:
+            "A full-stack voice assistant that answers questions about the user's own documents. Users upload files, ask by text or voice, and a 3D avatar speaks the answer in Spanish with synchronized lip movement. Behind it, a retrieval-augmented generation (RAG) pipeline finds the relevant passages and cites the document and page behind each answer.",
+        features: [
+            "Talk or type: ask by chat or microphone, and spoken questions are transcribed automatically",
+            "3D talking avatar: natural-sounding speech with lip movements driven by the timing data of the generated voice",
+            "Answers with sources: each response links its claims to the document and page they came from",
+            "Hybrid search: combines semantic and full-text search, so it can match both meaning and exact terms",
+            "Background document processing: PDF, Word and text files are split and indexed by a separate worker, with live status in the interface",
+            "Conversation memory: follow-up questions are understood in the context of earlier messages",
+        ],
+        problem:
+            "Important information is often buried in long documents such as laws, manuals and policies. Keyword search only helps if you know the exact wording, and a general-purpose language model may invent an answer. VoiceTalk lets people ask in their own words, by text or voice. It is directed to answer only from the uploaded documents, show where the information came from, and say so when it finds nothing relevant.",
+        learnings: [
+            "RAG pipeline design: chunking documents, generating embeddings and grounding answers in retrieved text",
+            "Search relevance: merging vector and full-text results with Reciprocal Rank Fusion",
+            "Speech integration: capturing microphone audio in the browser, transcribing it and generating spoken replies",
+            "Lip synchronization: mapping speech timing marks to the facial shapes of a 3D model",
+            "Asynchronous processing: moving slow work to a message queue while keeping the user informed",
+            "Graceful degradation: still showing the written answer when voice generation fails",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["RAG", "Voice assistant", "3D avatar"],
+        images: [VOICE1, VOICE2, VOICE3, VOICE4, VOICE5],
+        coverImage: VOICE1,
+    },
+    {
         id: 8,
         name: "3D warehouse management system",
         description:
@@ -148,6 +206,69 @@ export const projects: Project[] = [
         topics: ["3D visualization", "Inventory", "Stock traceability"],
         images: [WAREHOUSE4, WAREHOUSE6, WAREHOUSE5, WAREHOUSE1, WAREHOUSE2, WAREHOUSE3],
         coverImage: WAREHOUSE4,
+    },
+    {
+        id: 10,
+        name: "Locate Me",
+        description:
+            "A mobile app that lets groups see each other on a live map. A user creates a room and shares its invite code, and members who choose to share their location appear on the map in real time. A user can belong to several rooms at once. Behind the app, separate services handle accounts and rooms, and live positions.",
+        features: [
+            "Rooms with invite codes: create a room, set a member limit and share an 8-character code designed to be easy to read aloud",
+            "Live room map: members' positions update in real time, and members who stop sending updates appear dimmed",
+            "Opt-in sharing: location sharing is off by default, and viewing a room never publishes your own position",
+            "Accounts and sessions: registration, login, secure session storage on the device, profile editing and account deletion",
+            "Server-side authorization: room membership is always checked on the server, never trusted from the app",
+            "Resilient interface: clear loading, empty, offline and error states, with retry options",
+        ],
+        problem:
+            "Coordinating a group often means repeated \"where are you?\" messages or location links sent one by one. Locate Me gives each group, such as a family, a trip or a team, its own shared map. It also addresses privacy: people decide when to share, and only members of their rooms can see their position.",
+        learnings: [
+            "Microservice boundaries: splitting a system by responsibility, with shared contracts and no service reading another's data directly",
+            "Real-time design: authenticating live connections, limiting update frequency, sending an initial snapshot and supporting multiple server instances",
+            "Choosing the right storage: fast temporary storage for live positions, and a geographic database for the last known location",
+            "Feature-based mobile architecture: separating data, domain and presentation so each layer can be tested on its own",
+            "Handling edge cases: simultaneous joins to a nearly full room, duplicate submissions, expired sessions and lost connections",
+            "Spec-driven development: defining scope, decisions and acceptance criteria before writing code, with more than 400 automated tests covering the mobile app",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Mobile app", "Live location", "Privacy"],
+        images: [LOCATE1, LOCATE2, LOCATE3, LOCATE4, LOCATE5, LOCATE6, LOCATE7, LOCATE8],
+        coverImage: LOCATE1,
+    },
+    {
+        id: 12,
+        name: "TableFlow",
+        description:
+            "A full-stack web platform that lets diners order from a tablet at their table while staff follow every dish from kitchen to delivery. One application serves the whole operation: administrators configure branches, menus and floor plans, waiters manage tables and orders, the kitchen works from a live queue, and each table has its own tablet view.",
+        features: [
+            "Tablet ordering: guests browse the menu, order dishes, follow their status, call the waiter and request the bill",
+            "Split bills: one order can hold several bills, and staff can add more at any time",
+            "Dish-level tracking: every dish has its own status and timestamps, from queued to delivered",
+            "Kitchen display: one ticket per order, with an alert when a dish waits 10 minutes without being started",
+            "Visual floor plans: configurable grid layouts with 2D and 3D views, plus live table availability",
+            "Flexible seating: tables can be joined or released while an order is open",
+            "Multi-branch access control: six built-in roles, with data scoped to each user's branches",
+            "Menu management: categories, products and image galleries with automatic thumbnails",
+        ],
+        problem:
+            "In a busy restaurant, guests wait for a waiter just to order, the kitchen loses track of which dish has been waiting longest, and splitting the bill at the end is slow and error-prone. This platform lets guests order whenever they want, assigns each dish to a bill as it is ordered, and records when each dish changes status. Restaurants with several branches manage them all in one system, with access limited to each user's branches.",
+        learnings: [
+            "Domain modeling: turning real restaurant rules into entities, state transitions and constraints",
+            "Concurrency control: using transactions, row locks and partial unique indexes so two orders can't take the same table",
+            "Multi-tenant security: enforcing branch access on the server, with revocable sessions and signed device cookies",
+            "Data integrity: freezing prices when ordering, keeping audit fields and versioning the schema with migrations",
+            "Role-based UX: designing one app for phones, tablets, kitchen screens and an admin dashboard",
+            "Testing and delivery: writing end-to-end API tests against a real database and running the full stack in containers",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["Restaurant", "Tablet ordering", "Kitchen display"],
+        images: [
+            RESTAURANT1, RESTAURANT2, RESTAURANT3, RESTAURANT4, RESTAURANT5, RESTAURANT6, RESTAURANT7,
+            RESTAURANT8, RESTAURANT9, RESTAURANT10, RESTAURANT11, RESTAURANT12, RESTAURANT13, RESTAURANT14,
+        ],
+        coverImage: RESTAURANT2,
     },
     {
         id: 6,
@@ -241,6 +362,39 @@ export const projects: Project[] = [
         coverImage: CONTADOR1,
     },
     {
+        id: 7,
+        name: "Kafka Shop: Event-Driven E-Commerce",
+        description:
+        "A full-stack e-commerce order system built with four microservices (orders, inventory, payments and notifications) that communicate with each other through events. Customers browse a catalog, fill a cart, pay with a simulated card and watch their order progress live in the storefront.",
+        features: [
+            "Choreographed saga: each order moves through stock reservation, payment and confirmation with no central orchestrator",
+            "Automatic compensation: if a payment fails, the reserved stock is released and the order is cancelled with a specific reason",
+            "Duplicate-safe processing: repeated events don't reserve stock or charge an order twice",
+            "Live order tracking: events are forwarded to the browser in real time, with history replay for clients that join late",
+            "Database per service: orders, inventory and payments each own their database and migrations",
+            "Shared event contracts: typed, validated events in a common envelope, keyed by order ID to preserve ordering within each topic",
+            "Simulated payments: test cards reproduce approved, declined, insufficient-funds and expired scenarios",
+            "Optional chat alerts when an order is confirmed or cancelled",
+            "Containerized backend: services and infrastructure start with a single command",
+        ],
+        problem:
+        "Placing an order involves saving it, reserving stock and charging the customer. When each step belongs to a different service with its own database, a single transaction can't cover them all, and a failure halfway through can leave stock locked or an order in limbo. Kafka Shop addresses this with a saga: each service completes its own local transaction and publishes an event, and failures trigger compensating actions that bring the system back to a consistent state. The customer sees the progress and the final result in real time.",
+        learnings: [
+            "Designing event-driven microservices with topics, message keys and consumer groups",
+            "Keeping data consistent across services with sagas and compensation instead of distributed transactions",
+            "Handling duplicate events safely",
+            "Defining and validating event contracts shared between services",
+            "Bridging backend events to a live user interface",
+            "Structuring a monorepo with shared libraries and versioned migrations",
+            "Working spec-first, with every feature defined and approved before coding",
+        ],
+        status: "completed",
+        githubUrl: PROFILE.githubUrl,
+        topics: ["E-commerce", "Event-driven", "Live tracking"],
+        images: [KAFKA1, KAFKA2, KAFKA3, KAFKA4, KAFKA5, KAFKA6],
+        coverImage: KAFKA1,
+    },
+    {
         id: 4,
         name: "Contextual chatbots and general virtual assistant",
         description:
@@ -258,39 +412,6 @@ export const projects: Project[] = [
         topics: ["Generative AI", "Chatbots", "Virtual assistant"],
         images: [BOT1],
         coverImage: BOT1,
-    },
-    {
-        id: 7,
-        name: "Kafka Shop: Event-Driven E-Commerce",
-        description:
-            "A full-stack e-commerce order system built with four microservices (orders, inventory, payments and notifications) that communicate with each other through events. Customers browse a catalog, fill a cart, pay with a simulated card and watch their order progress live in the storefront.",
-        features: [
-            "Choreographed saga: each order moves through stock reservation, payment and confirmation with no central orchestrator",
-            "Automatic compensation: if a payment fails, the reserved stock is released and the order is cancelled with a specific reason",
-            "Duplicate-safe processing: repeated events don't reserve stock or charge an order twice",
-            "Live order tracking: events are forwarded to the browser in real time, with history replay for clients that join late",
-            "Database per service: orders, inventory and payments each own their database and migrations",
-            "Shared event contracts: typed, validated events in a common envelope, keyed by order ID to preserve ordering within each topic",
-            "Simulated payments: test cards reproduce approved, declined, insufficient-funds and expired scenarios",
-            "Optional chat alerts when an order is confirmed or cancelled",
-            "Containerized backend: services and infrastructure start with a single command",
-        ],
-        problem:
-            "Placing an order involves saving it, reserving stock and charging the customer. When each step belongs to a different service with its own database, a single transaction can't cover them all, and a failure halfway through can leave stock locked or an order in limbo. Kafka Shop addresses this with a saga: each service completes its own local transaction and publishes an event, and failures trigger compensating actions that bring the system back to a consistent state. The customer sees the progress and the final result in real time.",
-        learnings: [
-            "Designing event-driven microservices with topics, message keys and consumer groups",
-            "Keeping data consistent across services with sagas and compensation instead of distributed transactions",
-            "Handling duplicate events safely",
-            "Defining and validating event contracts shared between services",
-            "Bridging backend events to a live user interface",
-            "Structuring a monorepo with shared libraries and versioned migrations",
-            "Working spec-first, with every feature defined and approved before coding",
-        ],
-        status: "completed",
-        githubUrl: PROFILE.githubUrl,
-        topics: ["E-commerce", "Event-driven", "Live tracking"],
-        images: [KAFKA1, KAFKA2, KAFKA3, KAFKA4, KAFKA5, KAFKA6],
-        coverImage: KAFKA1,
     },
 ];
 
